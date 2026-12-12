@@ -94,7 +94,7 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then SEP=";"; else SEP=":"; fi
           mkdir -p build/classes build/test
           find src -name "*.java" > build/sources.txt
-          javac --release 17 -Xlint:all,-this-escape \
+          javac --release 17 -Xlint:all \
             -cp "build/deps/core.jar${SEP}library/box2d-jni-${BOX2D_JNI_VERSION}.jar" \
             -d build/classes \
             @build/sources.txt
@@ -137,7 +137,7 @@ jobs:
         run: |
           mkdir -p build/classes
           find src -name "*.java" > build/sources.txt
-          javac --release 17 -Xlint:all,-this-escape \
+          javac --release 17 -Xlint:all \
             -cp "build/deps/core.jar:library/box2d-jni-${BOX2D_JNI_VERSION}.jar" \
             -d build/classes \
             @build/sources.txt
