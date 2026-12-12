@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics2D — 2D rigid body physics for Processing</title>
+<meta name="description" content="Physics2D is a Processing library for 2D rigid body physics, based on Box2D. Create boxes, circles, polygons, joints and sensors in a few lines of code.">
+<meta name="keywords" content="Processing, Processing library, Box2D, 2D physics, rigid bodies, collision detection, joints, creative coding, Java">
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #151b23;
+    --panel-2: #1b232e;
+    --text: #e8edf4;
+    --muted: #9aa7b8;
+    --line: #27313e;
+    --accent: #ff9f43;
+    --accent-2: #5cc8ff;
+    --green: #53d39a;
+    --code: #0a0d12;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(255,159,67,.16), transparent 60%),
+      radial-gradient(800px 500px at 90% 10%, rgba(92,200,255,.12), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(12px);
+    background: rgba(14,17,22,.82);
+    border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; letter-spacing: .2px; color: var(--text); }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), #ff6b6b 55%, var(--accent-2));
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset;
+  }
+  nav .links { display: flex; gap: 18px; margin-left: auto; font-size: 14px; }
+  nav .links a { color: var(--muted); }
+  nav .links a:hover { color: var(--text); text-decoration: none; }
+  .hero { padding: 82px 0 54px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .eyebrow { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  h1 { font-size: clamp(44px, 7vw, 76px); line-height: .98; letter-spacing: -.04em; margin: 14px 0 18px; }
+  h1 span { color: var(--accent); }
+  .lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 620px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 12px 18px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--text); font-weight: 650; font-size: 15px;
+  }
+  .btn:hover { text-decoration: none; border-color: #405063; background: var(--panel-2); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #201306; }
+  .btn.primary:hover { background: #ffb15f; border-color: #ffb15f; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .badge {
+    font-size: 12px; color: var(--muted); border: 1px solid var(--line);
+    background: rgba(21,27,35,.7); padding: 5px 9px; border-radius: 999px;
+  }
+  .hero-code {
+    background: linear-gradient(180deg, #121821, #0b0f14);
+    border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.45);
+    overflow: hidden;
+  }
+  .hero-code .bar {
+    display: flex; align-items: center; gap: 7px;
+    padding: 12px 14px; border-bottom: 1px solid var(--line);
+    color: var(--muted); font-size: 12px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #3a4553; }
+  .dot:nth-child(1) { background: #ff6b6b; }
+  .dot:nth-child(2) { background: #ffd166; }
+  .dot:nth-child(3) { background: #53d39a; }
+  pre { margin: 0; padding: 20px; overflow: auto; font-size: 13.5px; line-height: 1.7; color: #d7e2f1; }
+  .k { color: #ff9f43; } .s { color: #9be08c; } .c { color: #6f7f94; } .n { color: #5cc8ff; }
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -.02em; margin: 0 0 10px; }
+  .sub { color: var(--muted); max-width: 720px; margin: 0 0 34px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line); border-radius: 14px; padding: 22px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .icon { font-size: 22px; margin-bottom: 12px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  .steps { counter-reset: step; margin: 0; padding: 0; list-style: none; }
+  .steps li { counter-increment: step; position: relative; padding-left: 44px; margin-bottom: 22px; color: var(--muted); }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 1px;
+    width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--accent); font-weight: 750; font-size: 14px;
+  }
+  .steps strong { color: var(--text); display: block; margin-bottom: 2px; }
+  .examples { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .example {
+    display: flex; gap: 14px; align-items: baseline;
+    border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+    background: var(--panel);
+  }
+  .example code { color: var(--accent); font-size: 13px; }
+  .example span { color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  td:first-child { color: var(--text); }
+  td { color: var(--muted); }
+  .ok { color: var(--green); font-weight: 700; }
+  .meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 28px; }
+  .meta div { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .meta dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  .meta dd { margin: 3px 0 0; }
+  footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; }
+  @media (max-width: 900px) {
+    .hero, .split { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    nav .links { display: none; }
+  }
+  @media (max-width: 620px) {
+    .grid, .examples, .meta { grid-template-columns: 1fr; }
+    .hero { padding-top: 54px; }
+    section { padding: 48px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#"><span class="brand-mark"></span> Physics2D</a>
+      <div class="links">
+        <a href="#install">Install</a>
+        <a href="#start">Get started</a>
+        <a href="#examples">Examples</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="reference/index.html">Reference</a>
+        <a href="https://github.com/trackme518/Physics2D">GitHub</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="border-top:0">
+    <div>
+      <div class="eyebrow">Processing library · based on Box2D</div>
+      <h1>Physics that <span>feels</span> right.</h1>
+      <p class="lede">
+        Physics2D brings the fast, battle-tested Box2D engine to Processing.
+        Create boxes, circles, polygons, joints and sensors in a few lines,
+        then draw the whole world with one call.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/trackme518/Physics2D/releases/latest/download/Physics2D.zip">Download v1.0.0</a>
+        <a class="btn" href="#start">Read the guide</a>
+        <a class="btn" href="reference/index.html">API reference</a>
+      </div>
+      <div class="badges">
+        <span class="badge">Processing 4.5.8</span>
+        <span class="badge">Windows · macOS · Linux</span>
+        <span class="badge">x64 &amp; arm64</span>
+        <span class="badge">MIT license</span>
+      </div>
+    </div>
+
+    <div class="hero-code" aria-label="Example sketch">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:6px">Boxes.pde</span></div>
+<pre><span class="k">import</span> physics2d.*;
+
+Physics2D physics;
+
+<span class="k">void</span> setup() {
+  size(<span class="n">800</span>, <span class="n">600</span>);
+  physics = <span class="k">new</span> Physics2D(<span class="k">this</span>);
+
+  physics.box(<span class="n">400</span>, <span class="n">560</span>, <span class="n">700</span>, <span class="n">40</span>,
+    <span class="k">new</span> BodyOptions().type(BodyType.STATIC));
+  physics.circle(<span class="n">400</span>, <span class="n">100</span>, <span class="n">30</span>);
+  physics.enableMouseDrag();
+}
+
+<span class="k">void</span> draw() {
+  background(<span class="n">24</span>);
+  physics.step();
+  physics.draw();
+}</pre>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p class="sub">Physics2D ships as a normal Processing library. The Box2D native binaries for every supported platform are bundled, so there is nothing else to install.</p>
+    <div class="split">
+      <div>
+        <ol class="steps">
+          <li><strong>Download the release</strong>Get <code>Physics2D.zip</code>, or install it from the Processing Contribution Manager once the library is listed.</li>
+          <li><strong>Unzip into your sketchbook</strong>Place the <code>Physics2D</code> folder in <code>~/Documents/Processing/libraries/</code> (Windows: <code>Documents\Processing\libraries\</code>).</li>
+          <li><strong>Restart Processing</strong>Open <em>File → Examples → Contributed Libraries → Physics2D</em>, or add <code>import physics2d.*;</code> to a new sketch.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Already using the CLI?</h3>
+        <p style="margin-bottom:12px">Clone the repository straight into your libraries folder:</p>
+<pre style="padding:0;background:transparent;font-size:13px"><span class="c"># macOS / Linux</span>
+git clone https://github.com/trackme518/Physics2D \
+  ~/Documents/Processing/libraries/Physics2D</pre>
+        <p style="margin-top:14px">The folder must contain <code>library.properties</code> directly. Restart Processing after cloning.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <h2>Get started</h2>
+    <p class="sub">Coordinates work exactly like the rest of Processing: origin at the top left, y pointing down, lengths in pixels. Gravity defaults to 980 px/s².</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">▦</div>
+        <h3>Bodies and shapes</h3>
+        <p><code>box()</code>, <code>circle()</code>, <code>polygon()</code>, <code>capsule()</code>, <code>edge()</code> and <code>chain()</code> create static, kinematic or dynamic bodies. Add multiple shapes to one body for compound objects.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⌁</div>
+        <h3>Joints</h3>
+        <p>Revolute, distance, weld, prismatic and wheel joints, with motors, limits and springs. Build bridges, vehicles, ragdolls and machines.</p>
+      </div>
+      <div class="card">
+        <div class="icon">◉</div>
+        <h3>Sensors and events</h3>
+        <p>Attach a <code>ContactListener</code> for begin/end collision events and sensor overlaps. Perfect for triggers, pickups and scoring zones.</p>
+      </div>
+      <div class="card">
+        <div class="icon">✦</div>
+        <h3>One-line rendering</h3>
+        <p><code>physics.draw()</code> renders every body and joint. Style bodies individually with fill, stroke and stroke weight, or draw your own art from body transforms.</p>
+      </div>
+      <div class="card">
+        <div class="icon">↔</div>
+        <h3>Mouse dragging</h3>
+        <p>Enable <code>physics.enableMouseDrag()</code> and let users pick up and throw dynamic bodies without breaking the simulation.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚙</div>
+        <h3>Native performance</h3>
+        <p>Powered by Box2D through the box2d-jni bindings. The solver runs in native code while the API stays small and Processing-friendly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples">
+    <h2>Examples</h2>
+    <p class="sub">Every example is included in the download and appears in the Processing examples menu.</p>
+    <div class="examples">
+      <div class="example"><code>Boxes</code><span>Drop boxes, drag them with the mouse, clear the world.</span></div>
+      <div class="example"><code>Pyramid</code><span>A 78-box stack and a wrecking ball.</span></div>
+      <div class="example"><code>Bridge</code><span>A suspension bridge built from revolute joints.</span></div>
+      <div class="example"><code>Windmill</code><span>A motorised revolute joint with speed control.</span></div>
+      <div class="example"><code>Vehicle</code><span>Wheel joints, spring suspension and terrain.</span></div>
+      <div class="example"><code>Sensor</code><span>Collision and sensor events with live counts.</span></div>
+    </div>
+  </section>
+
+  <section id="compatibility">
+    <h2>Compatibility</h2>
+    <p class="sub">Tested on the platforms below with Processing 4.5.8 and Java 17. The matching native library is selected automatically at runtime.</p>
+    <div class="split">
+      <div>
+        <table>
+          <thead><tr><th>Platform</th><th>Architecture</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Windows</td><td>x64</td><td class="ok">Tested</td></tr>
+            <tr><td>Windows</td><td>arm64</td><td class="ok">Tested</td></tr>
+            <tr><td>macOS</td><td>Apple Silicon</td><td class="ok">Tested</td></tr>
+            <tr><td>macOS</td><td>Intel</td><td class="ok">Tested</td></tr>
+            <tr><td>Linux</td><td>x64</td><td class="ok">Tested</td></tr>
+            <tr><td>Linux</td><td>arm64</td><td class="ok">Tested</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <dl class="meta">
+          <div><dt>Latest Processing tested</dt><dd>Processing 4.5.8</dd></div>
+          <div><dt>Java</dt><dd>17 or newer</dd></div>
+          <div><dt>Dependencies</dt><dd>None beyond the bundled Box2D binaries</dd></div>
+          <div><dt>Latest update</dt><dd>12 December 2026</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Keywords</dt><dd>physics, box2d, rigid bodies, collision, joints, simulation</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Documentation</h2>
+    <p class="sub">The full API is documented in the bundled Javadoc. The source is on GitHub, and issues and feature requests are welcome.</p>
+    <div class="cta">
+      <a class="btn" href="reference/index.html">Browse the reference</a>
+      <a class="btn" href="https://github.com/trackme518/Physics2D">Source on GitHub</a>
+      <a class="btn" href="https://github.com/trackme518/Physics2D/issues">Report an issue</a>
+      <a class="btn" href="https://github.com/trackme518/Physics2D/releases/latest/download/Physics2D.zip">Download v1.0.0</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Physics2D by V. Leischner · MIT license</div>
+    <div>Built on <a href="https://github.com/erincatto/box2d">Box2D</a> by Erin Catto and <a href="https://github.com/fabmax/box2d-jni">box2d-jni</a> by Max Thiele.</div>
+  </div>
+</footer>
+
+</body>
+</html>
