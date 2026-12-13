@@ -16,16 +16,17 @@ void setup() {
   ground.setStroke(color(90));
   ground.setStrokeWeight(4);
 
-  // Chassis and two wheels.
-  Body chassis = physics.box(220, 430, 180, 40);
+  // Chassis and two wheels. Spawn above the terrain, not inside it.
+  Body chassis = physics.box(220, 360, 180, 40);
   chassis.setFill(color(255, 200, 80)).setStroke(color(40));
 
-  Body rearWheel = wheel(150, 465, 26);
-  Body frontWheel = wheel(290, 465, 26);
+  Body rearWheel = wheel(150, 395, 26);
+  Body frontWheel = wheel(290, 395, 26);
 
   WheelJoint rear = physics.wheel(chassis, rearWheel, 0, 1);
   WheelJoint front = physics.wheel(chassis, frontWheel, 0, 1);
-  rear.enableSpring(true).setSpring(4, 0.7f).enableMotor(true, motorSpeed, 4000);
+  // Torques are in pixel units, so they are much larger than in meter sized worlds.
+  rear.enableSpring(true).setSpring(4, 0.7f).enableMotor(true, motorSpeed, 10000000);
   front.enableSpring(true).setSpring(4, 0.7f);
 
   fill(255, 180);

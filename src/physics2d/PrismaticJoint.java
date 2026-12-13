@@ -17,16 +17,19 @@ public class PrismaticJoint extends Joint {
         B2_PrismaticJoint.enableMotor(jointId, enable);
         B2_PrismaticJoint.setTargetMotorSpeed(jointId, motorSpeed);
         B2_PrismaticJoint.setMaxMotorForce(jointId, maxForce);
+        wakeBodies();
         return this;
     }
 
     public PrismaticJoint setMaxMotorForce(float maxForce) {
         B2_PrismaticJoint.setMaxMotorForce(jointId, maxForce);
+        wakeBodies();
         return this;
     }
 
     public PrismaticJoint setMotorSpeed(float motorSpeed) {
         B2_PrismaticJoint.setTargetMotorSpeed(jointId, motorSpeed);
+        wakeBodies();
         return this;
     }
 
@@ -34,6 +37,7 @@ public class PrismaticJoint extends Joint {
     public PrismaticJoint enableLimit(float lowerTranslation, float upperTranslation) {
         B2_PrismaticJoint.enableLimit(jointId, true);
         B2_PrismaticJoint.setLimits(jointId, lowerTranslation, upperTranslation);
+        wakeBodies();
         return this;
     }
 
@@ -43,6 +47,7 @@ public class PrismaticJoint extends Joint {
         B2_PrismaticJoint.setSpringHertz(jointId, hertz);
         B2_PrismaticJoint.setSpringDampingRatio(jointId, dampingRatio);
         B2_PrismaticJoint.setTargetTranslation(jointId, targetTranslation);
+        wakeBodies();
         return this;
     }
 

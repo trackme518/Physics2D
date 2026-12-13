@@ -177,14 +177,19 @@ WheelJoint wheel = physics.wheel(chassis, wheelBody, 0, 1);
 Motors, limits and springs are configured on the returned joint:
 
 ```java
-pin.enableMotor(true, 3.0f, 50000);
+pin.enableMotor(true, 3.0f, 10000000);
 pin.enableLimit(-PI / 2, PI / 2);
 pin.enableSpring(4, 0.7f, 0);
 
 rope.enableSpring(6, 0.5f);
 slider.enableLimit(-100, 100);
-wheel.enableSpring(true).setSpring(4, 0.7f).enableMotor(true, 5, 2000);
+wheel.enableSpring(true).setSpring(4, 0.7f).enableMotor(true, 5, 10000000);
 ```
+
+Motors and forces use pixel units, so values are much larger than in the
+meter-sized Box2D examples. If a motor appears to do nothing, increase its
+maximum torque or force by one or two orders of magnitude, and disable sleeping
+on bodies that a motor should keep moving (`new BodyOptions().allowSleep(false)`).
 
 ## Collisions and sensors
 

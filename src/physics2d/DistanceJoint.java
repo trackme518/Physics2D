@@ -33,11 +33,13 @@ public class DistanceJoint extends Joint {
         B2_DistanceJoint.enableSpring(jointId, true);
         B2_DistanceJoint.setSpringHertz(jointId, hertz);
         B2_DistanceJoint.setSpringDampingRatio(jointId, dampingRatio);
+        wakeBodies();
         return this;
     }
 
     public DistanceJoint disableSpring() {
         B2_DistanceJoint.enableSpring(jointId, false);
+        wakeBodies();
         return this;
     }
 
@@ -45,6 +47,7 @@ public class DistanceJoint extends Joint {
     public DistanceJoint enableLimit(float minLength, float maxLength) {
         B2_DistanceJoint.enableLimit(jointId, true);
         B2_DistanceJoint.setLimits(jointId, minLength, maxLength);
+        wakeBodies();
         return this;
     }
 }

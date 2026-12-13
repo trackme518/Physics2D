@@ -18,11 +18,13 @@ public class RevoluteJoint extends Joint {
         B2_RevoluteJoint.enableMotor(jointId, enable);
         B2_RevoluteJoint.setTargetMotorSpeed(jointId, motorSpeed);
         B2_RevoluteJoint.setMaxMotorTorque(jointId, maxTorque);
+        wakeBodies();
         return this;
     }
 
     public RevoluteJoint enableMotor(boolean enable) {
         B2_RevoluteJoint.enableMotor(jointId, enable);
+        wakeBodies();
         return this;
     }
 
@@ -32,6 +34,7 @@ public class RevoluteJoint extends Joint {
 
     public RevoluteJoint setMotorSpeed(float motorSpeed) {
         B2_RevoluteJoint.setTargetMotorSpeed(jointId, motorSpeed);
+        wakeBodies();
         return this;
     }
 
@@ -41,6 +44,7 @@ public class RevoluteJoint extends Joint {
 
     public RevoluteJoint setMaxMotorTorque(float maxTorque) {
         B2_RevoluteJoint.setMaxMotorTorque(jointId, maxTorque);
+        wakeBodies();
         return this;
     }
 
@@ -48,6 +52,7 @@ public class RevoluteJoint extends Joint {
     public RevoluteJoint enableLimit(float lowerAngle, float upperAngle) {
         B2_RevoluteJoint.enableLimit(jointId, true);
         B2_RevoluteJoint.setLimits(jointId, lowerAngle, upperAngle);
+        wakeBodies();
         return this;
     }
 
@@ -57,6 +62,7 @@ public class RevoluteJoint extends Joint {
         B2_RevoluteJoint.setSpringHertz(jointId, hertz);
         B2_RevoluteJoint.setSpringDampingRatio(jointId, dampingRatio);
         B2_RevoluteJoint.setTargetAngle(jointId, targetAngle);
+        wakeBodies();
         return this;
     }
 

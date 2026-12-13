@@ -67,6 +67,20 @@ public abstract class Joint {
         return destroyed;
     }
 
+    /**
+     * Wake both bodies so a changed motor, spring or limit takes effect right
+     * away. Box2D lets bodies sleep, and sleeping bodies ignore changed joint
+     * settings until something else wakes them.
+     */
+    protected void wakeBodies() {
+        if (bodyA.getType() != BodyType.STATIC) {
+            bodyA.setAwake(true);
+        }
+        if (bodyB.getType() != BodyType.STATIC) {
+            bodyB.setAwake(true);
+        }
+    }
+
     void markDestroyed() {
         destroyed = true;
     }

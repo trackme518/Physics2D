@@ -17,33 +17,39 @@ public class WheelJoint extends Joint {
         B2_WheelJoint.enableMotor(jointId, enable);
         B2_WheelJoint.setTargetMotorSpeed(jointId, motorSpeed);
         B2_WheelJoint.setMaxMotorTorque(jointId, maxTorque);
+        wakeBodies();
         return this;
     }
 
     public WheelJoint setMotorSpeed(float motorSpeed) {
         B2_WheelJoint.setTargetMotorSpeed(jointId, motorSpeed);
+        wakeBodies();
         return this;
     }
 
     public WheelJoint setMaxMotorTorque(float maxTorque) {
         B2_WheelJoint.setMaxMotorTorque(jointId, maxTorque);
+        wakeBodies();
         return this;
     }
 
     public WheelJoint enableSpring(boolean enable) {
         B2_WheelJoint.enableSpring(jointId, enable);
+        wakeBodies();
         return this;
     }
 
     public WheelJoint setSpring(float hertz, float dampingRatio) {
         B2_WheelJoint.setSpringHertz(jointId, hertz);
         B2_WheelJoint.setSpringDampingRatio(jointId, dampingRatio);
+        wakeBodies();
         return this;
     }
 
     public WheelJoint enableLimit(float lowerTranslation, float upperTranslation) {
         B2_WheelJoint.enableLimit(jointId, true);
         B2_WheelJoint.setLimits(jointId, lowerTranslation, upperTranslation);
+        wakeBodies();
         return this;
     }
 

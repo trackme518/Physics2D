@@ -19,6 +19,7 @@ public class WeldJoint extends Joint {
         B2_WeldJoint.setAngularHertz(jointId, angularHertz);
         B2_WeldJoint.setLinearDampingRatio(jointId, dampingRatio);
         B2_WeldJoint.setAngularDampingRatio(jointId, dampingRatio);
+        wakeBodies();
         return this;
     }
 }
